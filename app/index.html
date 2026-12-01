@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111313" />
+    <meta
+      name="description"
+      content="Lokalny bazar kryształów. Obejrzyj ogłoszenia kolekcjonerów i dostrój się do wystawcy przez Prześwit."
+    />
+    <title>Kryształomat · Bazar kryształów</title>
+    <link rel="icon" type="image/png" href="./assets/sygnet.png" />
+    <link rel="stylesheet" href="./styl.css" />
+    <script type="module" src="./pulpit.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#tresc" data-i18n="skip">Przejdź do treści</a>
+    <header class="topbar">
+      <div class="wrap top-inner">
+        <a href="#bazar" class="brand" aria-label="Kryształomat — bazar" data-label="brandHome"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Kryształomat</a
+        >
+        <nav class="tabs" aria-label="Nawigacja główna" data-label="nav">
+          <a href="#bazar" data-view="bazar" aria-current="page" data-i18n="bazaar">Bazar</a>
+          <a href="#pulpit" data-view="pulpit" data-i18n="console">Pulpit</a>
+          <a href="#atlas" data-view="atlas" data-i18n="atlas">Atlas próbek</a>
+          <button id="guide-open" type="button" data-i18n="guide">Instrukcja</button>
+        </nav>
+        <div class="header-tools">
+          <span class="station"
+            ><i class="led"></i
+            ><span>R-87 <b>·</b> <span data-i18n="ready">gotowy</span> </span></span
+          >
+          <div
+            class="lang-switch"
+            role="group"
+            data-label="languageLabel"
+            aria-label="Język aplikacji"
+          >
+            <button
+              type="button"
+              data-language="pl"
+              aria-pressed="true"
+              lang="pl"
+              aria-label="Polski"
+            >
+              PL</button
+            ><button
+              type="button"
+              data-language="en"
+              aria-pressed="false"
+              lang="en"
+              aria-label="English"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="tresc" tabindex="-1">
+      <div class="mast">
+        <div>
+          <div class="eyebrow">
+            <span class="notch"></span> <span data-i18n="layer">WARSTWA PRZEŚWIT</span>
+            <span class="version">/ 0.8.7</span>
+          </div>
+          <h1 id="page-title" tabindex="-1">Bazar kryształów</h1>
+          <p class="simulation" id="view-intro">
+            Okazy z prywatnych kolekcji i pracowni. Każde ogłoszenie ma własne widmo.
+          </p>
+        </div>
+        <button class="outline emergency" id="emergency" type="button">
+          <span class="kgp-icon" aria-hidden="true">⌁</span>
+          <span data-i18n="backup">Łącze awaryjne KGP</span>
+        </button>
+      </div>
+      <noscript
+        >Włącz JavaScript, żeby uruchomić pulpit. / Enable JavaScript to use the console.</noscript
+      >
+
+      <section id="market-view" aria-labelledby="market-heading">
+        <div class="market-toolbar">
+          <h2 id="market-heading" data-i18n="listings">Ogłoszenia</h2>
+          <div class="market-filters" id="market-filters" role="group" data-label="filterLabel" aria-label="Rodzaj ogłoszenia">
+            <button type="button" data-kind="all" aria-pressed="true"><span data-i18n="all">Wszystkie</span> <small>4</small></button>
+            <button type="button" data-kind="swap" aria-pressed="false"><span data-i18n="swap">Wymiana</span> <small>2</small></button>
+            <button type="button" data-kind="sale" aria-pressed="false"><span data-i18n="sale">Sprzedaż</span> <small>2</small></button>
+          </div>
+        </div>
+        <div class="market-lots" id="market-lots"></div>
+        <details class="layer-notes">
+          <summary data-i18n="layerNotes">Jak działa Prześwit?</summary>
+          <div><p data-i18n="layerStory"></p><p data-i18n="forumNote"></p></div>
+        </details>
+      </section>
+      <template id="lot-template">
+        <a class="lot-card">
+          <div class="lot-art"><img alt="" /><span class="lot-id"></span></div>
+          <div class="lot-body">
+            <span class="lot-type"></span>
+            <h3></h3>
+            <p class="lot-source"></p>
+            <p class="lot-note"></p>
+            <small class="lot-by"></small>
+            <div class="lot-bottom"><strong class="lot-terms"></strong><span class="lot-cta"></span></div>
+          </div>
+        </a>
+      </template>
+      <div id="workbench" hidden>
+        <div class="offer-terms" id="offer-terms" hidden>
+          <a href="#bazar">← <span data-i18n="backMarket">Wróć na bazar</span></a>
+          <span id="offer-by"></span><strong id="offer-price"></strong>
+        </div>
+        <div class="bench">
+          <section class="viewer" aria-label="Obraz wybranej próbki" data-label="specimenImage">
+            <div class="optics" aria-hidden="true"><i></i><i></i></div>
+            <div class="ruler ruler-left" aria-hidden="true"></div>
+            <div class="ruler ruler-right" aria-hidden="true"></div>
+            <div class="viewer-top">
+              <span class="eyebrow image-label"
+                ><span class="reticle" aria-hidden="true"></span>
+                <span data-i18n="opticalImage">Obraz optyczny</span>
+              </span>
+              <button
+                type="button"
+                class="icon-button zoom"
+                id="zoom"
+                aria-label="Powiększ zdjęcie próbki"
+                title="Powiększ zdjęcie próbki"
+                data-label="zoom"
+                data-tip="zoom"
+              >
+                <i aria-hidden="true"></i>
+              </button>
+            </div>
+            <img
+              class="specimen-photo"
+              id="hero-image"
+              src="./assets/atlas/rc-01-komora.webp"
+              alt="Stos płaskich, pomarańczowych kryształów o sześciokątnych krawędziach."
+            />
+            <div class="viewer-bottom">
+              <div class="specimen-caption">
+                <span class="eyebrow id-tag" id="hero-id">RC-01</span>
+                <h2 id="hero-name">Rykoskok</h2>
+                <p id="hero-profile">Dopamina · podwójny pik</p>
+              </div>
+              <div class="stepper">
+                <span id="position" aria-live="polite">01 / 04</span
+                ><button
+                  type="button"
+                  class="icon-button"
+                  id="prev"
+                  aria-label="Poprzednia próbka"
+                  data-label="previous"
+                >
+                  ‹</button
+                ><button
+                  type="button"
+                  class="icon-button"
+                  id="next"
+                  aria-label="Następna próbka"
+                  data-label="next"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="tuner" aria-labelledby="tuning-title">
+            <div class="tuner-title">
+              <div class="soundmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <h2 id="tuning-title" data-i18n="tuning">Strojenie kanału</h2>
+            </div>
+            <div class="plot">
+              <div class="plot-legend">
+                <span
+                  ><i class="line-key signal-key"></i> <span data-i18n="sample">Próbka</span> </span
+                ><span
+                  ><i class="line-key target-key"></i> <span data-i18n="reference">Wzorzec</span>
+                </span>
+              </div>
+              <canvas
+                id="spectrum"
+                role="img"
+                aria-label="Porównanie widma próbki i wzorca"
+              ></canvas>
+              <div class="plot-axis" aria-hidden="true">
+                <span>400</span><span>500</span><span>600</span><span>700 nm</span>
+              </div>
+            </div>
+            <div class="readouts">
+              <div>
+                <span class="small-label" data-i18n="reference">Wzorzec</span
+                ><strong><span id="target">625</span> <small>nm</small></strong>
+              </div>
+              <div>
+                <span class="small-label" data-i18n="agreement">Zgodność</span
+                ><strong><span id="score">65</span><small>%</small></strong>
+              </div>
+            </div>
+            <div class="control-head">
+              <label for="frequency" data-i18n="wavelength">Pozycja pasma</label
+              ><output for="frequency" id="frequency-value">570 nm</output>
+            </div>
+            <div class="track">
+              <div class="target-tick" aria-hidden="true"></div>
+              <input
+                id="frequency"
+                type="range"
+                min="400"
+                max="700"
+                step="1"
+                value="570"
+                aria-describedby="hint"
+              />
+            </div>
+            <div class="assist">
+              <span id="hint" data-i18n="alignHint">Nałóż widma na siebie.</span
+              ><button type="button" id="align" data-i18n="autoTune">Dostrój do wzorca</button>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="primary" id="connect" disabled>
+                <span data-i18n="connect">Otwórz kanał</span>
+                <span aria-hidden="true">→</span></button
+              ><button type="button" class="outline" id="chat" data-i18n="chat">
+                Czat operatora
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sample-log" aria-labelledby="log-title">
+          <h2 id="log-title" data-i18n="log">Zapis symulacji</h2>
+          <p id="hero-note"></p>
+        </aside>
+        <section class="cassette" aria-labelledby="cassette-title">
+          <div class="section-head">
+            <h2 id="cassette-title" data-i18n="tray">Kaseta próbek RC</h2>
+            <a href="#atlas" class="text-link"
+              ><span data-i18n="fullAtlas">Pełny atlas</span> <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div id="sample-strip" class="sample-strip"></div>
+        </section>
+      </div>
+
+      <section id="atlas-view" hidden aria-labelledby="page-title">
+        <p class="atlas-intro" data-i18n="atlasIntro">
+          Cztery fikcyjne próbki RC. Dopamina i serotonina są bohaterkami zapisów symulacji.
+        </p>
+        <div class="atlas-grid" id="atlas-grid"></div>
+        <section class="plates" aria-labelledby="plates-title">
+          <div class="section-head">
+            <h2 id="plates-title" data-i18n="plates">Plansze kalibracyjne</h2>
+          </div>
+          <div class="plate-list">
+            <a
+              href="./materialy/pasmo-odniesienia.png"
+              target="_blank"
+              rel="noopener"
+              data-document="band"
+              ><span class="plate-swatch bands" aria-hidden="true"></span
+              ><span
+                ><strong data-i18n="referenceChart">Pasmo odniesienia</strong
+                ><small data-i18n="referenceDesc">Zakres strojenia od 400 do 700 nm</small></span
+              ><i aria-hidden="true">↗</i></a
+            >
+            <a
+              href="./materialy/zbieznosc-widm.png"
+              target="_blank"
+              rel="noopener"
+              data-document="overlap"
+              ><span class="plate-swatch waves" aria-hidden="true">∿</span
+              ><span
+                ><strong data-i18n="overlapChart">Zbieżność widm</strong
+                ><small data-i18n="overlapDesc">Trzy pozycje suwaka i próg otwarcia</small></span
+              ><i aria-hidden="true">↗</i></a
+            >
+          </div>
+        </section>
+      </section>
+      <footer>
+        <span><i class="led"></i> <span data-i18n="local">Tryb lokalny</span> </span
+        ><a
+          id="help-footer"
+          href="./materialy/gdzie-szukac-pomocy.pdf"
+          target="_blank"
+          rel="noopener"
+          hidden
+          data-document="help"
+          data-i18n="helpLink"
+          >Gdzie szukać pomocy ↗</a
+        ><span data-i18n="footerVersion">Prześwit / 0.8.7</span>
+      </footer>
+    </main>
+
+    <dialog id="guide" class="panel-dialog" aria-labelledby="guide-title">
+      <div class="dialog-frame">
+        <div class="dialog-bar">
+          <span class="eyebrow" data-i18n="guideKicker">Prześwit / obsługa</span
+          ><button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Zamknij instrukcję"
+            data-label="closeGuide"
+          >
+            ×
+          </button>
+        </div>
+        <h2 id="guide-title" tabindex="-1" autofocus data-i18n="guideTitle">Obsługa pulpitu</h2>
+        <ol class="guide-list">
+          <li>
+            <strong data-i18n="guidePick">Wybierz próbkę.</strong>
+            <span data-i18n="guidePickText"
+              >Kaseta pod komorą zmienia zdjęcie oraz widmo. Więcej szczegółów znajdziesz w
+              atlasie.</span
+            >
+          </li>
+          <li>
+            <strong data-i18n="guideTune">Nałóż widma.</strong>
+            <span data-i18n="guideTuneText"
+              >Przesuń pozycję pasma do wartości wzorca lub użyj „Dostrój do wzorca”. Przy różnicy
+              do 2 nm otworzy się kanał.</span
+            >
+          </li>
+          <li>
+            <strong data-i18n="guideCall">Sprawdź połączenie.</strong>
+            <span data-i18n="guideCallText"
+              >Otwórz kanał, zajrzyj do czatu albo wybierz łącze awaryjne KGP.</span
+            >
+          </li>
+        </ol>
+        <p class="dialog-note" data-i18n="guideNote">
+          Profile, widma i połączenia są symulowane lokalnie. Fotografie pochodzą ze zbiorów USGS.
+          Suwakiem możesz sterować strzałkami. Okno zamkniesz klawiszem Esc.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="detail" class="panel-dialog photo-dialog" aria-labelledby="detail-label">
+      <div class="dialog-frame">
+        <div class="dialog-bar">
+          <span class="eyebrow" id="detail-label" data-i18n="photoTitle">Fotografia próbki</span
+          ><button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Zamknij powiększenie"
+            autofocus
+            data-label="closePhoto"
+          >
+            ×
+          </button>
+        </div>
+        <img id="detail-image" alt="" />
+        <p class="dialog-note" id="detail-credit"></p>
+      </div>
+    </dialog>
+
+    <dialog id="scene" class="panel-dialog scene-dialog" aria-labelledby="scene-title">
+      <div class="dialog-frame">
+        <div class="dialog-bar">
+          <span class="eyebrow" id="scene-kicker" data-i18n="localChannel">Kanał lokalny</span
+          ><button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Zamknij scenę"
+            autofocus
+            data-label="closeScene"
+          >
+            ×
+          </button>
+        </div>
+        <div aria-live="polite">
+          <h2 id="scene-title"></h2>
+          <p class="scene-copy" id="scene-copy"></p>
+        </div>
+        <figure id="media-stage" hidden>
+          <video id="concert-video" controls playsinline preload="none" poster="./assets/scena/kadr.webp"
+            data-label="concertLabel" aria-label="Rick Astley na scenie w Viña del Mar"></video>
+          <img id="concert-still" hidden src="./assets/scena/kadr.webp" alt="Rick Astley · Viña del Mar, 2016" />
+          <figcaption>Viña del Mar · 2016 · FESTIVALDEVINACHILE · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></figcaption>
+        </figure>
+        <div class="scene-bottom" id="scene-bottom" hidden>
+          <button type="button" class="outline" data-close data-i18n="endCall">
+            Zakończ połączenie</button
+          ><a
+            class="text-link"
+            href="./materialy/gdzie-szukac-pomocy.pdf"
+            target="_blank"
+            rel="noopener"
+            data-document="help"
+            data-i18n="helpLink"
+            >Gdzie szukać pomocy ↗</a
+          >
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

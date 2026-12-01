@@ -1,0 +1,11 @@
+{
+  "name": "krysztalomat",
+  "version": "0.8.7",
+  "private": true,
+  "description": "Lokalny bazar kolekcjonerski z komorą widmową Prześwitu.",
+  "scripts": {
+    "start": "node serwer.mjs",
+    "dev": "node serwer.mjs --live"
+  },
+  "engines": { "node": ">=18" }
+}
